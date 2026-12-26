@@ -82,6 +82,6 @@ function tickAction(b, dt){
     }
     if(b.actionT>=b.actionDur)endAction(b);
   }
-  if (b.action==='idle'&&b.stamina<b.maxStam) b.stamina=Math.min(b.maxStam,b.stamina+17*dt);
+  if (b.action==='idle'&&b.stamina<b.maxStam) b.stamina=Math.min(b.maxStam,b.stamina+(b.isPlayer?32:17)*dt);
 }
 

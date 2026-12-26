@@ -138,7 +138,7 @@ function updateGround(dt){
 
   for (const f of [g.top,g.bottom]){
     if (f.flinch>0) f.flinch=Math.max(0,f.flinch-dt);
-    if (!g.sub) f.stamina=Math.min(f.maxStam, f.stamina+6*dt);
+    if (!g.sub) f.stamina=Math.min(f.maxStam, f.stamina+(f.isPlayer?15:6)*dt);
   }
   if (g.cooldown>0) g.cooldown-=dt;
   if (g.bCooldown>0) g.bCooldown-=dt;
